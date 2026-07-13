@@ -1,0 +1,9 @@
+# Pinned by digest so the image is reproducible: python:3.13-slim
+FROM python@sha256:eb43ff125d8d58d7449dcba7d336c23bcac412f526d861db493b9994d8010280
+
+# Verifier dependencies are baked in here; tests/test.sh installs nothing at verify time.
+RUN pip install --no-cache-dir pytest==8.4.1 pytest-json-ctrf==0.3.5
+
+WORKDIR /app
+
+COPY access.log /app/access.log
