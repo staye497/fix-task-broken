@@ -1,28 +1,22 @@
-The file `/app/access.log` contains Apache-style access log lines, one request per line:
+The file `/app/access.log` contains Apache-style access log lines, one request per line, like this one:
 
 ```
 192.168.0.1 - - [16/Jun/2026:10:00:01 +0000] "GET /index.html HTTP/1.1" 200 1024
 ```
 
-Summarize it and write the summary to `/app/report.json`.
+Summarize that log and write the summary, as a single JSON object, to `/app/report.json`.
 
-## Definitions
+Count every non-empty line as one request. A line's client IP is its first whitespace-separated field — `192.168.0.1` in the example above. A line's path is the second token inside the quoted request line — `/index.html` above; take that token exactly as it appears, without rewriting or normalizing it.
 
-- A **request** is one non-empty line of the log.
-- The **client IP** is the first whitespace-separated field of a line (`192.168.0.1` above).
-- The **path** is the second token inside the quoted request line (`/index.html` above), excluding any query string separator handling — take the token exactly as it appears.
-
-## Success criteria
+Your report is correct when all of the following hold:
 
 1. `/app/report.json` exists and contains a single JSON object.
-2. The object has exactly these three keys, and no others: `total_requests`, `unique_ips`, `top_path`.
+2. That object has exactly the keys `total_requests`, `unique_ips` and `top_path`, and no others.
 3. `total_requests` is an integer: the number of non-empty lines in the log.
 4. `unique_ips` is an integer: the number of distinct client IPs in the log.
-5. `top_path` is a string: the path requested most often. Exactly one path is the outright winner in this log, so no tie-breaking is required.
+5. `top_path` is a string: the path that was requested most often. Exactly one path is the outright winner in this log, so you do not need a tie-breaking rule.
 
-## Example
-
-For a log whose only two lines are two `GET /a.html` requests from the same IP, the report would be:
+As an illustration, for a log whose only two lines are two `GET /a.html` requests from the same IP, the report would be:
 
 ```json
 {"total_requests": 2, "unique_ips": 1, "top_path": "/a.html"}
